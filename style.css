@@ -1,0 +1,204 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Pagina link di Otro Rumbo. Tutti i valori vengono dal portfolio
+   (otro-rumbo, app/globals.css, commit c5d3f80): nessun valore nuovo.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/fonts/FunnelSans-latin.woff2') format('woff2');
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Redaction';
+  src: url('/fonts/Redaction50-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Colori (portfolio · Fondamenta) */
+  --primario:   #3B3136;
+  --secondario: #6B5E64;
+  --accento:    #AA316E;
+  --caldo:      #FEF8F5;
+
+  /* Vetro dei bottoni (portfolio: --vetro-card) e veli degli stati */
+  --vetro-card:   rgba(239, 233, 235, 0.50);
+  --vetro-sidebar: rgba(255, 255, 255, 0.34); /* portfolio: il più trasparente */
+  --accento-chip: rgba(170, 49, 110, 0.25); /* fondo dei tag */
+  --luce-hover:   rgba(255, 255, 255, 0.20);
+  --luce-pressed: rgba(255, 255, 255, 0.35);
+
+  /* Raggio dei bottoni in vetro (portfolio: --r-lg) */
+  --r-lg: 12px;
+
+  /* Spaziature */
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px;
+
+  /* Font */
+  --font-body: 'Funnel Sans', system-ui, sans-serif;
+  --font-logo: 'Redaction', 'Funnel Sans', serif;
+
+  /* Durata hover/pressed (portfolio, brief §5) */
+  --t-interact: 600ms;
+
+  /* Colonna: larga quanto su un telefono da 390 con 16 di margine,
+     uguale anche su desktop */
+  --col: 358px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--caldo);
+  color: var(--primario);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sfondo: video a schermo pieno, fermo dietro la pagina */
+.bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Colonna centrata, in verticale e in orizzontale */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-32) var(--s-16);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .page { padding: var(--s-32) var(--s-24); }
+}
+
+/* Logo "otrorumbo": come .site-title del portfolio, ma a 30px (Rachele) */
+.logo {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--accento);
+  white-space: nowrap;
+}
+
+/* Riga sotto il logo: .t-small del portfolio */
+.tagline {
+  margin: var(--s-4) 0 0;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--secondario);
+}
+
+.links {
+  width: 100%;
+  max-width: var(--col);
+  margin-top: var(--s-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+/* Bottone in vetro del portfolio (vetro-sidebar, raggio 12, blur 12) con icona e testo */
+.link-btn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-lg);
+  background: var(--vetro-sidebar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--primario);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration: none;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.link-btn svg { display: block; flex-shrink: 0; }
+
+/* Email e calendario sulla stessa riga, metà spazio ciascuno */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-12);
+}
+/* Calendario ed email un po' più alti: 72px (24 + icona 24 + 24),
+   a metà tra i bottoni da 48 e la CTA da 108 */
+.row-tall .link-btn { padding-block: var(--s-24); }
+
+/* Bottone del portfolio in modo CTA, come i tag del portfolio (.chip:
+   fondo accento 25%, testo accento, peso 500, blur 4). Alto come due
+   bottoni più lo spazio tra loro (48 + 12 + 48). */
+.cta {
+  min-height: 108px;
+  gap: var(--s-12);
+  background: var(--accento-chip);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--accento);
+}
+.cta-text { display: flex; flex-direction: column; gap: var(--s-4); }
+.cta-title { font-size: 16px; font-weight: 500; line-height: normal; }
+.cta-sub { font-size: 14px; font-weight: 300; line-height: normal; }
+
+/* Il sole: logo.png del portfolio colorato col primario */
+.sun {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url('/img/sun.png') center / contain no-repeat;
+  mask: url('/img/sun.png') center / contain no-repeat;
+}
+
+/* Stati (portfolio, brief §5): velo bianco 20% in hover, 35% nel pressed,
+   600ms. Nessuno stato muove l'elemento. */
+.link-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  transition: background-color var(--t-interact) ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .link-btn:hover::after { background-color: var(--luce-hover); }
+}
+.link-btn:active::after { background-color: var(--luce-pressed); }
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
